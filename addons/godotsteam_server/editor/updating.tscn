@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://clwuqej2ghjlr"]
+
+[ext_resource type="Script" uid="uid://b2nanrtjl6vcf" path="res://addons/godotsteam_server/editor/updating.gd" id="1_qo8nk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rrm0n"]
+content_margin_left = 25.0
+content_margin_top = 10.0
+content_margin_right = 25.0
+content_margin_bottom = 10.0
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mncuq"]
+content_margin_left = 25.0
+content_margin_top = 10.0
+content_margin_right = 25.0
+content_margin_bottom = 10.0
+bg_color = Color(0.3372549, 0.61960787, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rilm4"]
+content_margin_left = 25.0
+content_margin_top = 10.0
+content_margin_right = 25.0
+content_margin_bottom = 10.0
+bg_color = Color(0.03137255, 0.03137255, 0.03137255, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xgibl"]
+content_margin_left = 25.0
+content_margin_top = 10.0
+content_margin_right = 25.0
+content_margin_bottom = 10.0
+bg_color = Color(0.1564712, 0.53325284, 0.99999875, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yotfg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ckl1x"]
+content_margin_left = 5.0
+content_margin_top = 25.0
+content_margin_right = 5.0
+bg_color = Color(0.15294118, 0.15294118, 0.15294118, 1)
+border_width_bottom = 10
+border_color = Color(0.03137255, 0.03137255, 0.03137255, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1nxp2"]
+content_margin_left = 5.0
+content_margin_top = 15.0
+content_margin_right = 5.0
+content_margin_bottom = 15.0
+bg_color = Color(0.03137255, 0.03137255, 0.03137255, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aklw8"]
+content_margin_left = 5.0
+content_margin_top = 15.0
+content_margin_right = 5.0
+content_margin_bottom = 15.0
+bg_color = Color(0.3372549, 0.61960787, 1, 1)
+
+[sub_resource type="Theme" id="Theme_uukug"]
+Button/font_sizes/font_size = 20
+Button/styles/disabled = SubResource("StyleBoxFlat_rrm0n")
+Button/styles/hover = SubResource("StyleBoxFlat_mncuq")
+Button/styles/normal = SubResource("StyleBoxFlat_rilm4")
+Button/styles/pressed = SubResource("StyleBoxFlat_xgibl")
+Label/font_sizes/font_size = 24
+Label/styles/normal = SubResource("StyleBoxEmpty_yotfg")
+PopupPanel/styles/panel = SubResource("StyleBoxFlat_ckl1x")
+ProgressBar/font_sizes/font_size = 20
+ProgressBar/styles/background = SubResource("StyleBoxFlat_1nxp2")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_aklw8")
+
+[node name="Updating" type="PopupPanel" unique_id=343478600]
+oversampling_override = 1.0
+initial_position = 2
+size = Vector2i(500, 200)
+visible = true
+min_size = Vector2i(500, 200)
+max_size = Vector2i(500, 200)
+theme = SubResource("Theme_uukug")
+script = ExtResource("1_qo8nk")
+
+[node name="Frame" type="VBoxContainer" parent="." unique_id=1189114031]
+offset_left = 5.0
+offset_top = 25.0
+offset_right = 495.0
+offset_bottom = 190.0
+theme_override_constants/separation = 30
+metadata/_edit_lock_ = true
+
+[node name="Title" type="Label" parent="Frame" unique_id=3126330]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 35)
+layout_mode = 2
+text = "Downloading GodotSteam Server 4.99"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="Updating" type="HBoxContainer" parent="Frame" unique_id=478634089]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_constants/separation = 25
+alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="Downloading" type="ProgressBar" parent="Frame/Updating" unique_id=305551032]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(425, 60)
+layout_mode = 2
+step = 1.0
+rounded = true
+metadata/_edit_lock_ = true
+
+[node name="InstallButton" type="Button" parent="Frame/Updating" unique_id=1576239770]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(150, 60)
+layout_mode = 2
+text = "Install"
+metadata/_edit_lock_ = true
+
+[node name="CancelButton" type="Button" parent="Frame/Updating" unique_id=970546165]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(150, 60)
+layout_mode = 2
+text = "Cancel"
+metadata/_edit_lock_ = true

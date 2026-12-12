@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dbgl74ojd13ij"]
+
+[ext_resource type="Script" uid="uid://cevbrnomlbvic" path="res://Scripts/Client/Steam.gd" id="1_7gsa1"]
+[ext_resource type="Script" uid="uid://ci2igqyhhn0gu" path="res://Scripts/Client/network.gd" id="2_n6rfh"]
+
+[node name="MainMenu" type="Control" unique_id=1831152813]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SetupSteam" type="Control" parent="." unique_id=335068506]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_7gsa1")
+
+[node name="SetupNetwork" type="Control" parent="." unique_id=1759119823]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_n6rfh")

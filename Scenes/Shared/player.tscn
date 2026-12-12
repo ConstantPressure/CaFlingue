@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://djfoi4xlulueq"]
 
 [ext_resource type="Texture2D" uid="uid://bwinlvb7ik56u" path="res://icon.svg" id="1_blnjl"]
-[ext_resource type="Script" uid="uid://c26d0of7fhbum" path="res://Scripts/Entities/player_movements.gd" id="1_nqm6o"]
+[ext_resource type="Script" uid="uid://c26d0of7fhbum" path="res://Scripts/Shared/Player/player_movements.gd" id="1_ks700"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mxu10"]
 height = 1.4277344
 
 [node name="Player" type="CharacterBody3D" unique_id=1143890013]
-script = ExtResource("1_nqm6o")
+script = ExtResource("1_ks700")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=71566528]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.014036655, 0.6537438, 0.009653091)

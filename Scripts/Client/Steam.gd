@@ -1,6 +1,5 @@
 extends Node
 
-# STEAM
 var ONLINE: bool = false
 var STEAM_ID: int = 0
 var STEAM_NAME: String = ""

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://culdsxqx7fftj"]
+
+[ext_resource type="Script" uid="uid://cevbrnomlbvic" path="res://Scripts/Client/Steam.gd" id="1_5t2yg"]
+
+[node name="SetupSteam" type="Node" unique_id=1287707849]
+script = ExtResource("1_5t2yg")

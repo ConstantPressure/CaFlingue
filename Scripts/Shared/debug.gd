@@ -5,7 +5,7 @@ var _identifier: String = "UNDEFINED: "
 
 enum DebugId {UNDEFINED, CLIENT, SERVER}
 
-func iam(who: DebugId, id: int = 0) -> void:
+func iam(who: DebugId, id: int = -1) -> void:
 	_me = who
 	match _me:
 		DebugId.UNDEFINED:
@@ -13,10 +13,10 @@ func iam(who: DebugId, id: int = 0) -> void:
 		DebugId.SERVER:
 			_identifier = "SERVER: "
 		DebugId.CLIENT:
-			_identifier = "CLIENT(" + str(id) + "): "
+			_identifier = "CLIENT(%d): " % id
 
 func error(err: Error, msg: String = "") -> void:
-	print(_identifier, "error: ", msg, str(err))
+	print(_identifier, "error: ", msg, err)
 
 func msg_error(msg: String) -> void:
 	print(_identifier, "error: ", msg)

@@ -3,7 +3,7 @@ extends Node
 func _ready() -> void:
 	var INIT: Dictionary = SteamServer.serverInitEx(
 		"127.0.0.1",
-		8090, 8091,
+		Globals.SERVER_PORT, 8091,
 		SteamServer.SERVER_MODE_AUTHENTICATION,
 		"1.0.0"
 	)
@@ -16,6 +16,7 @@ func _ready() -> void:
 	SteamServer.setModDir("ca-flingue")
 	SteamServer.setProduct("ca-flingue")
 	SteamServer.setGameDescription("Ça Flingue")
+	SteamServer.setMaxPlayerCount(Globals.MAX_CLIENT)
 	SteamServer.setDedicatedServer(true)
 	
 	SteamServer.logOnAnonymous() # for devs. change to SteamServer.logOn(token) for prod

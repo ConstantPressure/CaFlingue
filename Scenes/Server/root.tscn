@@ -2,19 +2,15 @@
 
 [ext_resource type="Script" uid="uid://b1iyjc3q1knqo" path="res://Scripts/Server/Steam.gd" id="1_bqqq7"]
 [ext_resource type="Script" uid="uid://dsxruxu7x5nnm" path="res://Scripts/Server/network.gd" id="2_0ppar"]
+[ext_resource type="Script" uid="uid://brme0giarrlti" path="res://Scripts/Server/room_manager.gd" id="3_0ppar"]
 
 [node name="Root" type="Node" unique_id=1045404061]
 
-[node name="SetupSteam" type="Control" parent="." unique_id=8204368]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="Steam" type="Node" parent="." unique_id=1952242213]
 script = ExtResource("1_bqqq7")
 
-[node name="SetupNetwork" type="Control" parent="." unique_id=2007207910]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="Network" type="Node" parent="." unique_id=1260105308]
 script = ExtResource("2_0ppar")
+
+[node name="RoomsManager" type="Node" parent="." unique_id=1368236914]
+script = ExtResource("3_0ppar")

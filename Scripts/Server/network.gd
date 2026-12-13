@@ -1,9 +1,10 @@
 extends Node
 
 @onready var scene_mp := multiplayer as SceneMultiplayer
+@onready var room_manager: Node = $"../RoomsManager"
 
 var pending: Dictionary = {}
-var players: Dictionary = {}
+var players: Dictionary[int, Player] = {}
 
 func _ready() -> void:
 	setup_scene_multiplayer()
@@ -55,7 +56,11 @@ func _on_auth_callback(peer_id: int, data) -> void:
 
 func debug_auth_through(peer_id: int, steam_name: String) -> void:
 	Debug.message("Debug user(%d) validation" % peer_id)
-	players[peer_id] = {"steam_id": peer_id, "steam_name": steam_name, "room": -1 }
+	players[peer_id] = Player.new(
+		peer_id,
+		peer_id,
+		steam_name,
+	)
 	scene_mp.send_auth(peer_id, PackedByteArray([1]))
 	scene_mp.complete_auth(peer_id)
 
@@ -71,7 +76,11 @@ func _on_steam_validated(steam_id: int, response, owner_id: int) -> void:
 	pending.erase(steam_id)
 	if response == SteamServer.AUTH_SESSION_RESPONSE_OK:
 		Debug.message("Steam user(%d) validation" % steam_id)
-		players[peer_id] = {"steam_id": steam_id, "steam_name": steam_name, "room": -1 }
+		players[peer_id] = Player.new(
+			peer_id,
+			steam_id,
+			steam_name,
+		)
 		scene_mp.send_auth(peer_id, PackedByteArray([1]))
 		scene_mp.complete_auth(peer_id)
 	else:
@@ -84,6 +93,7 @@ func peer_connected(id) -> void:
 
 func peer_disconnected(id) -> void:
 	if players.has(id):
+		room_manager.remove_player_from_room(id)
 		SteamServer.endAuthSession(players[id].steam_id)
 		players.erase(id)
 		Debug.message("player(%d) disconnected" % id)

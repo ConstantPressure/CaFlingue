@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 Debug="*uid://dvr8e2chinhnv"
 Globals="*uid://cy67gec3n487v"
+RoomRPC="*uid://dxwcqyrctawtg"
 
 [display]
 

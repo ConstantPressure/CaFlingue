@@ -6,4 +6,4 @@ func _ready() -> void:
 		get_tree().change_scene_to_file.call_deferred("res://Scenes/Server/root.tscn")
 	else:
 		Debug.iam(Debug.DebugId.CLIENT)
-		get_tree().change_scene_to_file.call_deferred("res://Scenes/Client/main_menu.tscn")
+		get_tree().change_scene_to_file.call_deferred("res://Scenes/Client/main.tscn")

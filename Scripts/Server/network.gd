@@ -4,7 +4,7 @@ extends Node
 @onready var room_manager: Node = $"../RoomsManager"
 
 var pending: Dictionary = {}
-var players: Dictionary[int, Player] = {}
+var players: Dictionary[int, PlayerInfo] = {}
 
 func _ready() -> void:
 	setup_scene_multiplayer()
@@ -56,7 +56,7 @@ func _on_auth_callback(peer_id: int, data) -> void:
 
 func debug_auth_through(peer_id: int, steam_name: String) -> void:
 	Debug.message("Debug user(%d) validation" % peer_id)
-	players[peer_id] = Player.new(
+	players[peer_id] = PlayerInfo.new(
 		peer_id,
 		peer_id,
 		steam_name,
@@ -76,7 +76,7 @@ func _on_steam_validated(steam_id: int, response, owner_id: int) -> void:
 	pending.erase(steam_id)
 	if response == SteamServer.AUTH_SESSION_RESPONSE_OK:
 		Debug.message("Steam user(%d) validation" % steam_id)
-		players[peer_id] = Player.new(
+		players[peer_id] = PlayerInfo.new(
 			peer_id,
 			steam_id,
 			steam_name,

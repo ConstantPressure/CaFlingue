@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://b7ac12gcuc0s8"]
+
+[ext_resource type="Script" uid="uid://dc5xplmm2mjmn" path="res://Scripts/Client/UI/create_room.gd" id="1_32kfl"]
+
+[node name="CreateRoom" type="Control" unique_id=1885942945]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_32kfl")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1658050771]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1002930674]
+layout_mode = 2
+
+[node name="Create" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=1435921748]
+layout_mode = 2
+text = "Create"
+
+[node name="Back" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=1842160458]
+layout_mode = 2
+text = "Back"
+
+[node name="Settings" type="VBoxContainer" parent="HBoxContainer" unique_id=1773216742]
+layout_mode = 2
+
+[node name="Name" type="LineEdit" parent="HBoxContainer/Settings" unique_id=1545872519]
+layout_mode = 2
+placeholder_text = "Room Name"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/Settings" unique_id=1434248078]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/Settings/HBoxContainer" unique_id=569503541]
+layout_mode = 2
+text = "Max Player"
+
+[node name="MaxPlayer" type="SpinBox" parent="HBoxContainer/Settings/HBoxContainer" unique_id=893645032]
+layout_mode = 2
+min_value = 2.0
+max_value = 4.0
+value = 2.0
+
+[node name="Gamemode" type="OptionButton" parent="HBoxContainer/Settings" unique_id=193646513]
+layout_mode = 2
+selected = 2
+item_count = 3
+popup/item_0/text = "DUEL"
+popup/item_0/id = 0
+popup/item_1/text = "TEAM_DUEL"
+popup/item_1/id = 1
+popup/item_2/text = "FFA"
+popup/item_2/id = 2
+
+[node name="Map" type="OptionButton" parent="HBoxContainer/Settings" unique_id=404772985]
+layout_mode = 2
+selected = 0
+item_count = 1
+popup/item_0/text = "Map1"
+popup/item_0/id = 0
+
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/Create" to="." method="_on_create_pressed"]
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/Back" to="." method="_on_back_pressed"]

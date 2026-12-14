@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bfestmi3yyaah"]
+
+[node name="PlayerInfo" type="HBoxContainer" unique_id=1413875052]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1001.0
+offset_bottom = -660.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Name" type="Label" parent="." unique_id=816586349]
+layout_mode = 2
+text = "Name"
+
+[node name="Ready" type="ColorRect" parent="." unique_id=1885556116]
+custom_minimum_size = Vector2(100, 30)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(1, 0, 0, 1)
+
+[node name="State" type="Label" parent="Ready" unique_id=930198437]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 30.0
+text = "Not Ready"
+horizontal_alignment = 1
+vertical_alignment = 1

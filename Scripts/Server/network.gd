@@ -50,7 +50,6 @@ func _on_auth_callback(peer_id: int, data) -> void:
 	
 	pending[steam_id] = {
 		"peer": peer_id,
-		"name": name,
 		"steam_name": steam_name
 	}
 

@@ -6,6 +6,8 @@ const NETWORK_PRELOAD: PackedScene = preload("res://Scenes/Client/Setups/setup_n
 var steam: Node
 var network: Node
 
+@onready var ui: Node = $UI
+
 const MAIN_MENU = preload("uid://dbgl74ojd13ij")
 
 func _ready() -> void:
@@ -21,5 +23,4 @@ func _on_ticket_ready() -> void:
 	network.connect_to_server(steam.get_auth_payload())
 
 func _on_connected() -> void:
-	var main_menu := MAIN_MENU.instantiate()
-	add_child(main_menu)
+	ui.switch_scene(UI.Scene.MAIN_MENU)

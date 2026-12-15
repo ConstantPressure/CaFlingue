@@ -37,6 +37,10 @@ layout_mode = 2
 layout_mode = 2
 text = "Ready"
 
+[node name="StartGame" type="Button" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1786624793]
+layout_mode = 2
+text = "Start"
+
 [node name="Back" type="Button" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=364526514]
 layout_mode = 2
 text = "Back"
@@ -45,4 +49,5 @@ text = "Back"
 layout_mode = 2
 
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/VBoxContainer/Ready" to="." method="_on_ready_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/VBoxContainer/StartGame" to="." method="_on_start_game_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/VBoxContainer/Back" to="." method="_on_back_pressed"]

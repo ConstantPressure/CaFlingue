@@ -6,7 +6,7 @@ var _id: int = -1
 var _steam_id: int = -1
 var _steam_name: String = ""
 
-var _room_id: int = -1 
+var _room_id: int = -1
 
 func _init(id_: int, steam_id: int, steam_name: String, room_id_: int = -1):
 	_id = id_

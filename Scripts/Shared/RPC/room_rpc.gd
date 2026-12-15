@@ -46,22 +46,27 @@ signal room_joined(room: Dictionary)
 signal room_update(room: Dictionary)
 signal room_left()
 signal room_error(err: int)
+signal room_start_game(room: Dictionary)
 
 @rpc("authority", "call_remote", "reliable")
 func send_room_list(rooms: Dictionary) -> void:
 	room_list.emit(rooms)
 
 @rpc("authority", "call_remote", "reliable")
-func send_room_joined(rooms: Dictionary) -> void:
-	room_joined.emit(rooms)
+func send_room_joined(room: Dictionary) -> void:
+	room_joined.emit(room)
 
 @rpc("authority", "call_remote", "reliable")
-func send_room_update(rooms: Dictionary) -> void:
-	room_update.emit(rooms)
+func send_room_update(room: Dictionary) -> void:
+	room_update.emit(room)
 
 @rpc("authority", "call_remote", "reliable")
 func send_room_left() -> void:
 	room_left.emit()
+
+@rpc("authority", "call_remote", "reliable")
+func send_room_started(game: Dictionary) -> void:
+	room_start_game.emit(game)
 
 @rpc("authority", "call_remote", "reliable")
 func send_room_error(err: int) -> void:

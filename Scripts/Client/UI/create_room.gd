@@ -1,6 +1,6 @@
 extends Control
 
-const IN_ROOM = preload("uid://44vj0dmyo4j0")
+signal switch_scene(scene: int, data: Dictionary)
 
 @onready var room_name: LineEdit = $HBoxContainer/Settings/Name
 @onready var max_player: SpinBox = $HBoxContainer/Settings/HBoxContainer/MaxPlayer
@@ -26,24 +26,17 @@ func _on_create_pressed() -> void:
 		"name": room_name.text,
 		"max_player": int(max_player.value),
 		"mode": get_mode(gamemode.get_selected_id()),
-		"map": map.get_item_text(map.get_selected_id())
+		"map": map.get_item_text(map.selected)
 	}
+	print(settings["name"], settings["max_player"], settings["mode"], settings["map"])
 	RoomRPC.request_create_room.rpc_id(1, settings)
 
 func _on_room_joined(room: Dictionary) -> void:
-	var ir_scene: Control = IN_ROOM.instantiate()
-	ir_scene.room_id = room["id"]
-	ir_scene.room_name = room["name"]
-	ir_scene.max_player = room["max_player"]
-	ir_scene.players = room["players"]
-	ir_scene.state = room["state"]
-	ir_scene.mode = room["mode"]
-	ir_scene.map_name = room["map"]
 	Debug.message("joining room %d" % room["id"])
-	get_tree().change_scene_to_node.call_deferred(ir_scene)
+	switch_scene.emit(UI.Scene.IN_ROOM, room)
 
 func _on_room_error(err_num: int) -> void:
 	Debug.msg_error("room error %d" % err_num)
 
 func _on_back_pressed() -> void:
-	get_tree().change_scene_to_file.call_deferred("res://Scenes/Client/UI/main_menu.tscn")
+	switch_scene.emit(UI.Scene.MAIN_MENU)

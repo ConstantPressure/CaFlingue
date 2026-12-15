@@ -6,6 +6,11 @@
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mxu10"]
 height = 1.4277344
 
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_48nwr"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+
 [node name="Player" type="CharacterBody3D" unique_id=1143890013]
 script = ExtResource("1_ks700")
 
@@ -26,3 +31,6 @@ target_position = Vector3(-0.8, 0, 0)
 [node name="RightWallRay" type="RayCast3D" parent="." unique_id=429023303]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 target_position = Vector3(0.8, 0, 0)
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1581721681]
+replication_config = SubResource("SceneReplicationConfig_48nwr")

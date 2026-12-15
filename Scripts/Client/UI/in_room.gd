@@ -1,5 +1,7 @@
 extends Control
 
+signal switch_scene(scene: int, data: Dictionary)
+
 var room_id: int = -1
 var room_name: String = ""
 var max_player: int = -1
@@ -15,9 +17,19 @@ const PLAYER_INFO = preload("uid://bfestmi3yyaah")
 @onready var infos: Label = $VBoxContainer/RoomInfos/Infos
 @onready var player_list: VBoxContainer = $VBoxContainer/HBoxContainer/PlayerList
 
+func setup(data: Dictionary):
+	room_id = data["id"]
+	room_name = data["name"]
+	max_player = data["max_player"]
+	players = data["players"]
+	state = data["state"]
+	mode = data["mode"]
+	map_name = data["map"]
+
 func _ready() -> void:
 	RoomRPC.room_update.connect(_on_room_update)
 	RoomRPC.room_left.connect(_on_room_left)
+	RoomRPC.room_start_game.connect(_on_room_started_game)
 	RoomRPC.room_error.connect(_on_room_error)
 	update_ui()
 
@@ -52,7 +64,7 @@ func _on_room_update(room: Dictionary) -> void:
 	update_ui()
 
 func _on_room_left() -> void:
-	get_tree().change_scene_to_file.call_deferred("res://Scenes/Client/UI/main_menu.tscn")
+	switch_scene.emit(UI.Scene.MAIN_MENU)
 
 func _on_room_error(err_num: int) -> void:
 	Debug.msg_error("room error %d" % err_num)
@@ -63,3 +75,12 @@ func _on_back_pressed() -> void:
 func _on_ready_pressed() -> void:
 	p_ready = !p_ready
 	RoomRPC.request_set_ready.rpc_id(1, p_ready)
+
+func _on_start_game_pressed() -> void:
+	for p in players:
+		if not players[p]["ready"]:
+			return
+	RoomRPC.request_start_game.rpc_id(1)
+
+func _on_room_started_game(game: Dictionary) -> void:
+	switch_scene.emit(UI.Scene.LOADING, game)

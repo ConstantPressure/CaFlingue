@@ -1,6 +1,7 @@
 extends Node
 
 @onready var network: Node = $"../Network"
+@onready var games: Node = $"../Games"
 
 var rooms: Dictionary[int, Room] = {}
 var _last_room_id: int = 0
@@ -24,6 +25,8 @@ func _ready() -> void:
 	RoomRPC.leave_room_requested.connect(_on_request_leave_room)
 	RoomRPC.set_ready_requested.connect(_on_request_set_ready)
 	RoomRPC.start_game_requested.connect(_on_request_start_game)
+	games.game_started.connect(_on_game_started)
+	games.game_ended.connect(_on_game_ended)
 
 func _on_room_list_requested(sender: int) -> void:
 	if not network.players.has(sender):
@@ -108,6 +111,8 @@ func remove_player_from_room(peer_id) -> bool:
 		for m_id in room.get_members():
 			RoomRPC.send_room_update.rpc_id(m_id, room.to_dict())
 	player.set_room(-1)
+	if games.games.has(room_id):
+		games.games[room_id].remove_player(peer_id)
 	return true
 
 func _on_request_set_ready(sender: int, value: bool) -> void:
@@ -145,3 +150,14 @@ func _on_request_start_game(sender: int) -> void:
 	var room: Room = rooms[room_id]
 	if room.is_owner(sender) and room.start_game():
 		Debug.message("starting room %d" % room_id)
+		games.create_game(room.to_dict())
+
+func _on_game_started(rid: int) -> void:
+	if not rooms.has(rid):
+		return
+	rooms[rid]._state = Room.RoomState.IN_GAME
+
+func _on_game_ended(rid: int) -> void:
+	if not rooms.has(rid):
+		return
+	rooms[rid]._state = Room.RoomState.ENDED

@@ -45,6 +45,7 @@ func _player_room_info() -> Dictionary:
 		if _owner_peer == pid:
 			owner = true
 		list[pid] = {
+			"id": pid,
 			"name": _players[pid].name(),
 			"ready": _ready[pid],
 			"is_owner": owner,
@@ -61,6 +62,12 @@ func to_dict() -> Dictionary:
 		"mode": _mode,
 		"map": _map,
 	}
+
+func get_id() -> int:
+	return _id
+
+func get_map() -> String:
+	return _map
 
 func add_member(p_info: PlayerInfo) -> bool:
 	if _players.size() >= _max_player:

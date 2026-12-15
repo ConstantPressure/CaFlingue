@@ -1,43 +1,61 @@
 [gd_scene format=3 uid="uid://eluk4nftydh6"]
 
-[ext_resource type="PackedScene" uid="uid://djfoi4xlulueq" path="res://Scenes/Shared/player.tscn" id="1_ttmvr"]
-
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_yx20t"]
 data = PackedVector3Array(-25, -0.5, 0.5, -25, -0.5, -0.5, -25, 0.5, -0.5, 25, -0.5, -0.5, -25, -0.5, -0.5, -25, -0.5, 0.5, -25, 0.5, -0.5, -25, -0.5, -0.5, 25, -0.5, -0.5, -25, 0.5, -0.5, -25, 0.5, 0.5, -25, -0.5, 0.5, -25, -0.5, 0.5, -25, 0.5, 0.5, 25, 0.5, 0.5, 25, 0.5, 0.5, -25, 0.5, 0.5, -25, 0.5, -0.5, -25, -0.5, 0.5, 25, -0.5, 0.5, 25, -0.5, -0.5, 25, 0.5, 0.5, 25, -0.5, 0.5, -25, -0.5, 0.5, 25, -0.5, -0.5, 25, -0.5, 0.5, 25, 0.5, 0.5, 25, -0.5, -0.5, 25, 0.5, -0.5, -25, 0.5, -0.5, -25, 0.5, -0.5, 25, 0.5, -0.5, 25, 0.5, 0.5, 25, 0.5, 0.5, 25, 0.5, -0.5, 25, -0.5, -0.5)
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_lvb5c"]
 data = PackedVector3Array(-0.5, -10, 0.5, -0.5, -10, -0.5, -0.5, 10, -0.5, 0.5, -10, -0.5, -0.5, -10, -0.5, -0.5, -10, 0.5, -0.5, 10, -0.5, -0.5, -10, -0.5, 0.5, -10, -0.5, -0.5, 10, -0.5, -0.5, 10, 0.5, -0.5, -10, 0.5, -0.5, -10, 0.5, -0.5, 10, 0.5, 0.5, 10, 0.5, 0.5, 10, 0.5, -0.5, 10, 0.5, -0.5, 10, -0.5, -0.5, -10, 0.5, 0.5, -10, 0.5, 0.5, -10, -0.5, 0.5, 10, 0.5, 0.5, -10, 0.5, -0.5, -10, 0.5, 0.5, -10, -0.5, 0.5, -10, 0.5, 0.5, 10, 0.5, 0.5, -10, -0.5, 0.5, 10, -0.5, -0.5, 10, -0.5, -0.5, 10, -0.5, 0.5, 10, -0.5, 0.5, 10, 0.5, 0.5, 10, 0.5, 0.5, 10, -0.5, 0.5, -10, -0.5)
 
-[node name="Main" type="Node3D" unique_id=1909802753]
+[node name="Map1" type="Node3D" unique_id=1909802753]
 
-[node name="Ground" type="StaticBody3D" parent="." unique_id=1496765526]
+[node name="Players" type="Node" parent="." unique_id=954588392]
+
+[node name="Map" type="Node" parent="." unique_id=1648129562]
+
+[node name="Ground" type="StaticBody3D" parent="Map" unique_id=1496765526]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="Ground" unique_id=252985413]
+[node name="CSGBox3D" type="CSGBox3D" parent="Map/Ground" unique_id=252985413]
 size = Vector3(50, 1, 1)
 
-[node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1877835817]
+[node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="Map/Ground" unique_id=1877835817]
 shape = SubResource("ConcavePolygonShape3D_yx20t")
 
-[node name="WallRight" type="StaticBody3D" parent="." unique_id=1386446046]
+[node name="WallRight" type="StaticBody3D" parent="Map" unique_id=1386446046]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.5, 10, 0)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="WallRight" unique_id=993287851]
+[node name="CSGBox3D" type="CSGBox3D" parent="Map/WallRight" unique_id=993287851]
 size = Vector3(1, 20, 1)
 
-[node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="WallRight" unique_id=2009151712]
+[node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="Map/WallRight" unique_id=2009151712]
 shape = SubResource("ConcavePolygonShape3D_lvb5c")
 
-[node name="WallLeft" type="StaticBody3D" parent="." unique_id=1879796378]
+[node name="WallLeft" type="StaticBody3D" parent="Map" unique_id=1879796378]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.5, 10, 0)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="WallLeft" unique_id=232248041]
+[node name="CSGBox3D" type="CSGBox3D" parent="Map/WallLeft" unique_id=232248041]
 size = Vector3(1, 20, 1)
 
-[node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="WallLeft" unique_id=1247412127]
+[node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="Map/WallLeft" unique_id=1247412127]
 shape = SubResource("ConcavePolygonShape3D_lvb5c")
-
-[node name="Player" parent="." unique_id=1898442210 instance=ExtResource("1_ttmvr")]
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=379911820]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 20)
+
+[node name="SpawnPoints" type="Node" parent="." unique_id=1764420055]
+
+[node name="Spawn1" type="Marker3D" parent="SpawnPoints" unique_id=1788296453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.25874, 1.9349422, 0)
+
+[node name="Spawn2" type="Marker3D" parent="SpawnPoints" unique_id=775306376]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.993675, 2.1425796, 0)
+
+[node name="Spawn3" type="Marker3D" parent="SpawnPoints" unique_id=236155744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.993675, 0.15616608, -34.749153)
+
+[node name="Spawn4" type="Marker3D" parent="SpawnPoints" unique_id=2072090941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.326408, -0.8257842, -34.749153)
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1851341283]
+_spawnable_scenes = PackedStringArray("uid://djfoi4xlulueq")
+spawn_path = NodePath("../Players")

@@ -14,6 +14,7 @@ enum GameError {
 
 func _ready() -> void:
 	GameRPC.loading_completed.connect(_on_loading_completed)
+	GameRPC.player_input.connect(_on_player_input)
 
 func create_game(room: Dictionary) -> void:
 	var game: Game = Game.new(room)
@@ -62,4 +63,19 @@ func _on_load_timeout(gid: int):
 	if games[gid].state == Game.State.LOADING:
 		for pid in games[gid].loads:
 			if not games[gid].loads[pid]:
+				Debug.message("loading timeout for %d Room_%d" % [pid, gid])
 				RoomRPC.leave_room_requested.emit(pid)
+
+func _on_player_input(sender: int, direction: float, jump_pressed: bool, tick: int) -> void:
+	if not network.players.has(sender):
+		GameRPC.send_game_error.rpc_id(sender, GameError.UNKNOWN_PLAYER)
+		return
+
+	var player: PlayerInfo = network.players.get(sender)
+	var room_id: int = player.room_id()
+	if not games.has(room_id):
+		GameRPC.send_game_error.rpc_id(sender, GameError.UNKNOWN_GAME)
+		return
+	
+	var game: Game = games[room_id]
+	game.player_input(sender, direction, jump_pressed, tick)

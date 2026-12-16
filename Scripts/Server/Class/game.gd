@@ -1,5 +1,8 @@
 class_name Game extends RefCounted
 
+# Scripts
+const PlayerMovement = preload("uid://c26d0of7fhbum")
+
 var id: int = -1
 var map: String = ""
 var players: Dictionary[int, Variant] = {}
@@ -65,8 +68,18 @@ func create_player(pid: int, spawn_point: int) -> void:
 		func(peer_id): return players.has(peer_id))
 	var spawns := map_node.get_node("SpawnPoints").get_children()
 	p_node.position = spawns[spawn_point % spawns.size()].position
+	p_node.set_script(PlayerMovement)
 	players_node.add_child(p_node)
 	p_node.get_node("MultiplayerSynchronizer").update_visibility()
+
+func player_input(sender: int, direction: float, jump_pressed: bool, tick: int) -> void:
+	if not players.has(sender):
+		return
+	var p_node: CharacterBody3D = players_node.get_node(str(sender))
+	if p_node == null:
+		return	
+	p_node.input_horizontal = clamp(direction, -1.0, 1.0)
+	p_node.input_jump_pressed = p_node.input_jump_pressed or jump_pressed
 
 func remove_player(pid: int) -> void:
 	loads.erase(pid)

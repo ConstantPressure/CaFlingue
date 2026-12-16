@@ -36,18 +36,18 @@ func _on_auth_callback(peer_id: int, data) -> void:
 	var ticket: PackedByteArray = msg.get("ticket")
 	var steam_id: int = msg.get("steam_id")
 	var steam_name: String = msg.get("steam_name")
-	
+
 	if msg.get("debug") == true and OS.is_debug_build() \
 		and "--allow-fake-auth" in OS.get_cmdline_user_args():
 		debug_auth_through(peer_id, steam_name)
 		return
-	
+
 	var r := SteamServer.beginAuthSession(ticket, ticket.size(), steam_id)
 	if r != SteamServer.BEGIN_AUTH_SESSION_RESULT_OK:
 		Debug.msg_error("ticket rejected locally: " + str(r))
 		scene_mp.disconnect_peer(peer_id)
 		return
-	
+
 	pending[steam_id] = {
 		"peer": peer_id,
 		"steam_name": steam_name
@@ -69,7 +69,7 @@ func _on_auth_failed(id: int) -> void:
 func _on_steam_validated(steam_id: int, response, owner_id: int) -> void:
 	if not pending.has(steam_id):
 		return
-	
+
 	var peer_id: int = pending[steam_id].get("peer")
 	var steam_name: String = pending[steam_id].get("steam_name")
 	pending.erase(steam_id)

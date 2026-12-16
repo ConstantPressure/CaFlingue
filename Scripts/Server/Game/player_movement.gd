@@ -28,8 +28,8 @@ enum State {
 }
 var state: State = State.IDLE
 
-func get_horizontal_input() -> float:
-	return Input.get_action_strength("player_right") - Input.get_action_strength("player_left")
+var input_horizontal: float = 0.0
+var input_jump_pressed: bool = false
 
 func get_current_state(horizontal_input: float, wall_direction: int):
 	if is_on_floor():
@@ -37,7 +37,7 @@ func get_current_state(horizontal_input: float, wall_direction: int):
 			return State.RUN
 		return State.IDLE
 	else: 
-		if velocity.y < 10:
+		if velocity.y > 0:
 			return State.RISE 
 		else:
 			if horizontal_input != 0 and horizontal_input == wall_direction:
@@ -48,15 +48,16 @@ func vertical_movemnet(delta: float):
 	velocity.y -= GRAVITY * delta
 
 	if state == State.WALL_SLIDE:
-		velocity.y = min(velocity.y, MAX_WALL_FALL_SPEED)
+		velocity.y = max(velocity.y, -MAX_WALL_FALL_SPEED)
 	else:
-		velocity.y = min(velocity.y, MAX_FALL_SPEED) 
+		velocity.y = max(velocity.y, -MAX_FALL_SPEED)
 
 	if is_on_floor():
-		if Input.is_action_just_pressed("player_up"):
+		if input_jump_pressed:
 			velocity.y += JUMP_FORCE
+			input_jump_pressed = false
 	else:
-		if not Input.is_action_pressed("player_up") and velocity.y < -MIN_AIR_DISTANCE: 
+		if not input_jump_pressed and velocity.y < -MIN_AIR_DISTANCE: 
 			velocity.y = -MIN_AIR_DISTANCE
 			
 
@@ -79,18 +80,16 @@ func get_wall_direction():
 func wall_jump_override(wall_direction: int):
 	if wall_direction == 0 or is_on_floor():
 		return
-	if Input.is_action_just_pressed("player_up"):
+	if input_jump_pressed:
 		velocity.x = WALL_JUMP_DIST * -wall_direction
 		velocity.y = JUMP_FORCE
+		input_jump_pressed = false
 
 func _physics_process(delta: float) -> void:
-	var horizontal_input: float = get_horizontal_input() 
+	if not multiplayer.is_server(): return
 	var wall_direction: int = get_wall_direction()
-	state = get_current_state(horizontal_input, wall_direction)
+	state = get_current_state(input_horizontal, wall_direction)
 	vertical_movemnet(delta)
-	horizontal_movement(delta, horizontal_input)
+	horizontal_movement(delta, input_horizontal)
 	wall_jump_override(wall_direction)
 	move_and_slide()
-	
-func _ready() -> void:
-	pass

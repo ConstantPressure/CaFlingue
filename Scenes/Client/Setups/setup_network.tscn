@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bftrtsnkhu2ts"]
+
+[ext_resource type="Script" uid="uid://ci2igqyhhn0gu" path="res://Scripts/Client/network.gd" id="1_h21b2"]
+
+[node name="SetupNetwork" type="Control" unique_id=1414933479]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_h21b2")

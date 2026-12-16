@@ -1,17 +1,21 @@
 [gd_scene format=3 uid="uid://djfoi4xlulueq"]
 
 [ext_resource type="Texture2D" uid="uid://bwinlvb7ik56u" path="res://icon.svg" id="1_blnjl"]
-[ext_resource type="Script" uid="uid://c26d0of7fhbum" path="res://Scripts/Entities/player_movements.gd" id="1_nqm6o"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mxu10"]
 height = 1.4277344
 
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_48nwr"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
 [node name="Player" type="CharacterBody3D" unique_id=1143890013]
-script = ExtResource("1_nqm6o")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=71566528]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.014036655, 0.6537438, 0.009653091)
 billboard = 2
+texture_filter = 0
 texture = ExtResource("1_blnjl")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1481247729]
@@ -25,3 +29,6 @@ target_position = Vector3(-0.8, 0, 0)
 [node name="RightWallRay" type="RayCast3D" parent="." unique_id=429023303]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 target_position = Vector3(0.8, 0, 0)
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1581721681]
+replication_config = SubResource("SceneReplicationConfig_48nwr")

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b1wvavo80ntvd"]
+
+[ext_resource type="Script" uid="uid://bl6hg5brbvx0b" path="res://Scripts/Client/UI/game_loading.gd" id="1_27amh"]
+
+[node name="GameLoading" type="Control" unique_id=1444228508]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_27amh")
+
+[node name="Label" type="Label" parent="." unique_id=1089271799]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "WAITING FOR PLAYERS TO LOAD"

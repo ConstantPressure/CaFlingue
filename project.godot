@@ -11,12 +11,21 @@ config_version=5
 [application]
 
 config/name="CaFlingue"
-run/main_scene="uid://eluk4nftydh6"
+run/main_scene="uid://ig4xa5j5nf1"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Debug="*uid://dvr8e2chinhnv"
+Globals="*uid://cy67gec3n487v"
+RoomRPC="*uid://dxwcqyrctawtg"
+GameRPC="*uid://b1rb5xucfcvbr"
+
 [display]
 
+window/size/viewport_width=1280
+window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 

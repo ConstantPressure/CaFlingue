@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://44vj0dmyo4j0"]
+
+[ext_resource type="Script" uid="uid://box0yyj7rrrgo" path="res://Scripts/Client/UI/in_room.gd" id="1_n2e2o"]
+
+[node name="InRoom" type="Control" unique_id=310568134]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_n2e2o")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1961262426]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="RoomInfos" type="VBoxContainer" parent="VBoxContainer" unique_id=1413408077]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="VBoxContainer/RoomInfos" unique_id=1304671991]
+layout_mode = 2
+text = "ROOM NAME"
+
+[node name="Infos" type="Label" parent="VBoxContainer/RoomInfos" unique_id=1387465078]
+layout_mode = 2
+text = "infos"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=100549025]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=1835782213]
+layout_mode = 2
+
+[node name="Ready" type="Button" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=731242939]
+layout_mode = 2
+text = "Ready"
+
+[node name="StartGame" type="Button" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1786624793]
+layout_mode = 2
+text = "Start"
+
+[node name="Back" type="Button" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=364526514]
+layout_mode = 2
+text = "Back"
+
+[node name="PlayerList" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=517229754]
+layout_mode = 2
+
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/VBoxContainer/Ready" to="." method="_on_ready_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/VBoxContainer/StartGame" to="." method="_on_start_game_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/VBoxContainer/Back" to="." method="_on_back_pressed"]

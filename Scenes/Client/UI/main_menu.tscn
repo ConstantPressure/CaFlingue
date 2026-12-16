@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dbgl74ojd13ij"]
+
+[ext_resource type="Script" uid="uid://dby0ot836ffat" path="res://Scripts/Client/UI/main_menu.gd" id="1_scdeh"]
+
+[node name="MainMenu" type="Control" unique_id=1831152813]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_scdeh")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1527284778]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1983410130]
+layout_mode = 2
+
+[node name="CreateRoom" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=2094987257]
+layout_mode = 2
+text = "Create Room"
+
+[node name="RefreshList" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=220426296]
+layout_mode = 2
+text = "Refresh"
+
+[node name="Quit" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=553050641]
+layout_mode = 2
+text = "Quit"
+
+[node name="RoomList" type="ScrollContainer" parent="HBoxContainer" unique_id=1330521870]
+custom_minimum_size = Vector2(500, 300)
+layout_mode = 2
+
+[node name="Container" type="VBoxContainer" parent="HBoxContainer/RoomList" unique_id=423941962]
+layout_mode = 2
+
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/CreateRoom" to="." method="_on_create_room_pressed"]
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/RefreshList" to="." method="_on_refresh_list_pressed"]
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]

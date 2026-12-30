@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://djfoi4xlulueq"]
 
-[ext_resource type="Texture2D" uid="uid://bwinlvb7ik56u" path="res://icon.svg" id="1_blnjl"]
+[ext_resource type="Texture2D" uid="uid://b4e1265lq57bc" path="res://Assets/Character/first_character.png" id="1_mhdsd"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mxu10"]
-height = 1.4277344
+radius = 0.296875
+height = 1.237793
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_48nwr"]
 properties/0/path = NodePath(".:position")
@@ -11,15 +12,16 @@ properties/0/spawn = true
 properties/0/replication_mode = 1
 
 [node name="Player" type="CharacterBody3D" unique_id=1143890013]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=71566528]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.014036655, 0.6537438, 0.009653091)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.014036655, 0.5852681, 0.009653091)
 billboard = 2
 texture_filter = 0
-texture = ExtResource("1_blnjl")
+texture = ExtResource("1_mhdsd")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1481247729]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7138672, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6188965, 0)
 shape = SubResource("CapsuleShape3D_mxu10")
 
 [node name="LeftWallRay" type="RayCast3D" parent="." unique_id=493450771]

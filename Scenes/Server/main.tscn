@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://b1iyjc3q1knqo" path="res://Scripts/Server/Steam.gd" id="1_sn8l0"]
 [ext_resource type="Script" uid="uid://dsxruxu7x5nnm" path="res://Scripts/Server/network.gd" id="2_jcitv"]
-[ext_resource type="Script" uid="uid://brme0giarrlti" path="res://Scripts/Server/room_manager.gd" id="3_3lcnr"]
-[ext_resource type="Script" uid="uid://bvkluxqer78qu" path="res://Scripts/Server/game_manager.gd" id="4_1anbj"]
+[ext_resource type="Script" uid="uid://brme0giarrlti" path="res://Scripts/Server/RpcManager/room_manager.gd" id="3_3lcnr"]
+[ext_resource type="Script" uid="uid://bvkluxqer78qu" path="res://Scripts/Server/RpcManager/game_manager.gd" id="4_1anbj"]
 
 [node name="Main" type="Node" unique_id=1045404061]
 
